@@ -10,5 +10,12 @@ const outDir = process.env.OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
 writeFileSync(`${outDir}/entry.txt`, LINE, "utf8");
 
-console.log(`Wrote ${[...LINE].length} characters to ${outDir}/entry.txt`);
+// Gate validation: the entry line must be 1-140 characters and not only whitespace.
+const charCount = [...LINE].length;
+if (charCount < 1 || charCount > 140 || LINE.trim().length === 0) {
+  console.error(`Invalid entry line: ${charCount} characters (must be 1-140, non-blank).`);
+  process.exit(1);
+}
+
+console.log(`Wrote ${charCount} characters to ${outDir}/entry.txt`);
 console.log(LINE);
